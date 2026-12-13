@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://y1ox5tg713o3"]
+
+[ext_resource type="Script" uid="uid://cp4b2ixkkxfyq" path="res://GameJam/scripts/character_body_2d.gd" id="1_12fke"]
+[ext_resource type="Texture2D" uid="uid://cuwxl7xq4jpb" path="res://GameJam/Sprites/death_screen.png" id="2_aqyfb"]
+[ext_resource type="Texture2D" uid="uid://dku0t4uhv0j4e" path="res://GameJam/Sprites/Rage_Man.png" id="2_byovj"]
+[ext_resource type="Script" uid="uid://b30xfafvp7q5t" path="res://GameJam/scripts/hurtbox.gd" id="4_aqyfb"]
+[ext_resource type="Texture2D" uid="uid://dopn7w8motxhf" path="res://GameJam/Sprites/icon.svg" id="5_8itjp"]
+[ext_resource type="Texture2D" uid="uid://0xnmsivpwet0" path="res://GameJam/Sprites/blood.png" id="6_51a40"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syno3"]
+size = Vector2(15, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j0fga"]
+size = Vector2(14.75, 41)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=122800124]
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("1_12fke")
+jump_height = -250.0
+gravity = 27.0
+max_gravity = 30.5
+friction = 20.0
+
+[node name="DeathScreen" type="Sprite2D" parent="." unique_id=1145450137]
+visible = false
+z_index = 30
+position = Vector2(3.71933e-05, 4.7683716e-06)
+scale = Vector2(1.5000001, 1.6874999)
+texture = ExtResource("2_aqyfb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2009480031]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_syno3")
+
+[node name="Character" type="Sprite2D" parent="." unique_id=1625603622]
+position = Vector2(1, 0)
+texture = ExtResource("2_byovj")
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=1590751049]
+wait_time = 0.1
+one_shot = true
+
+[node name="JumpBufferTimer" type="Timer" parent="." unique_id=1542328208]
+wait_time = 0.12
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=913716792]
+zoom = Vector2(1.2, 1.2)
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=3830866]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_aqyfb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=184889379]
+position = Vector2(-0.625, 0)
+shape = SubResource("RectangleShape2D_j0fga")
+
+[node name="pause" type="Sprite2D" parent="." unique_id=150368961]
+process_mode = 3
+visible = false
+self_modulate = Color(0, 0, 0, 0.4627451)
+z_index = 4096
+position = Vector2(4.00002, -7.0000086)
+scale = Vector2(9.9375, 5.84375)
+texture = ExtResource("5_8itjp")
+
+[node name="main menu" type="Button" parent="pause" unique_id=1407745365]
+process_mode = 3
+z_index = 4096
+offset_left = -8.452833
+offset_top = 3.93583
+offset_right = 109.79628
+offset_bottom = 34.93583
+rotation = 0.0085251955
+scale = Vector2(0.13945737, 0.31906182)
+text = "MAIN MENU
+"
+
+[node name="settings" type="Button" parent="pause" unique_id=386359274]
+process_mode = 3
+z_index = 4096
+offset_left = -8.050317
+offset_top = -7.187165
+offset_right = 80.68888
+offset_bottom = 23.812836
+scale = Vector2(0.18143763, 0.2841848)
+text = "SETTINGS"
+
+[node name="resume" type="Button" parent="pause" unique_id=1330082213]
+process_mode = 3
+z_index = 4096
+offset_left = -8.352203
+offset_top = -20.70588
+offset_right = 104.997574
+offset_bottom = 10.294121
+scale = Vector2(0.14204377, 0.32875627)
+text = "RESUME"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=264494038]
+rotation = -1.6231562
+emitting = false
+amount = 30
+texture = ExtResource("6_51a40")
+lifetime = 0.99
+preprocess = 0.06
+speed_scale = 1.38
+randomness = 0.31
+fixed_fps = 60
+spread = 33.2
+initial_velocity_min = 182.54
+initial_velocity_max = 257.81
+scale_amount_min = 3.0
+scale_amount_max = 10.0
+
+[connection signal="body_entered" from="hurtbox" to="hurtbox" method="_on_body_entered"]
+[connection signal="pressed" from="pause/resume" to="." method="_on_resume_pressed"]

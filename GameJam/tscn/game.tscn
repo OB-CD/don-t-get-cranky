@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cn8k5f3ujt72w"]
+
+[ext_resource type="PackedScene" uid="uid://dsuvm0bakenkc" path="res://GameJam/tscn/map.tscn" id="2_384wu"]
+[ext_resource type="PackedScene" uid="uid://y1ox5tg713o3" path="res://GameJam/tscn/character_body_2d.tscn" id="2_jjpdj"]
+[ext_resource type="Script" uid="uid://cmttdvv8iu8cq" path="res://GameJam/scripts/checkpoin_manager.gd" id="3_rm3sn"]
+[ext_resource type="PackedScene" uid="uid://c612fmbg3iafo" path="res://GameJam/tscn/checkpoint.tscn" id="4_hwoai"]
+
+[node name="game" type="Node2D" unique_id=463511348]
+
+[node name="checkpoint3" parent="." unique_id=130019559 instance=ExtResource("4_hwoai")]
+position = Vector2(-5491, 66)
+
+[node name="checkpoint2" parent="." unique_id=1780589191 instance=ExtResource("4_hwoai")]
+position = Vector2(-5487, 493)
+
+[node name="player" parent="." unique_id=122800124 groups=["player"] instance=ExtResource("2_jjpdj")]
+position = Vector2(-5494.601, 445.5)
+jump_height = -525.0
+gravity = 10.0
+max_speed = 700.0
+acceleration = 20.0
+friction = 25.0
+
+[node name="map" parent="." unique_id=1878533645 instance=ExtResource("2_384wu")]
+
+[node name="checkpointManager" type="Node" parent="." unique_id=1550132778 groups=["checkpoint_manager"]]
+script = ExtResource("3_rm3sn")
+
+[node name="checkpoint" parent="." unique_id=915872121 instance=ExtResource("4_hwoai")]
+position = Vector2(655, 110)

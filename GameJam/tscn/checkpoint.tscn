@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c612fmbg3iafo"]
+
+[ext_resource type="Script" uid="uid://c7nmoysg75q8e" path="res://GameJam/scripts/checkpoint.gd" id="1_5g50i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syno3"]
+size = Vector2(10, 93)
+
+[node name="checkpoint" type="Area2D" unique_id=130019559]
+script = ExtResource("1_5g50i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1100769206]
+position = Vector2(-5, 36.5)
+shape = SubResource("RectangleShape2D_syno3")
+
+[node name="respawn_point" type="Marker2D" parent="." unique_id=2049147772]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
